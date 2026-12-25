@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>SeleryWorker — Workforce & Payroll</title>
+  <link rel="icon" type="image/png" href="assets/seleryworker-logo.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css?v=20261225-simple-loading-v3">
+</head>
+<body>
+  <div class="network-progress" aria-hidden="true"><span></span></div>
+  <div class="network-offline-banner" role="status">Internet connection nahi hai. Payroll data Sheet se sync nahi ho raha.</div>
+  <section class="local-gate" id="localGate" aria-live="polite">
+    <div class="local-gate-card">
+      <div class="simple-loader" id="localGateSpinner" role="status" aria-label="Loading"></div>
+      <p id="localGateMessage">Loading…</p>
+      <button class="btn btn-primary" type="button" id="localGateRetry">Reload</button>
+    </div>
+  </section>
+  <div class="app-shell" style="display:none">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="sidebar" id="appSidebar">
+      <div class="brand-admin-header" id="sidebarBrandBlock"></div>
+      <div class="mobile-drawer-controls">
+        <button type="button" class="nav-link" id="drawerOfflineBtn"></button>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Primary Navigation"></nav>
+      <div class="sidebar-footer">
+        <button type="button" class="nav-link" id="sidebarCollapseBtn"></button>
+        <button type="button" class="nav-link app-logout-btn" id="appLogoutBtn" aria-label="Logout"></button>
+      </div>
+    </aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-block" id="mobileBrandBlock"></div>
+          <div class="search-box desktop-only">
+            <span class="search-icon-wrap" id="desktopSearchIcon"></span>
+            <input type="search" id="globalSearchInput" placeholder="Search worker name, ID (W001), or mobile..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary pwa-install-button" id="installAppButton" hidden>Install app</button>
+          <button type="button" class="sync-pill" id="syncStatusPill" title="Payroll data is saved in this browser">
+            <span class="sync-dot"></span>
+            <span id="syncStatusText">Saved here</span>
+          </button>
+          <button type="button" class="icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open Navigation Menu"></button>
+        </div>
+      </header>
+      <main class="page-content">
+        <div id="viewContainer"></div>
+      </main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="assets/js/config.js?v=20261225-online"></script>
+  <script src="assets/js/sheets.js?v=20261225-online-v3"></script>
+  <script src="assets/js/auth.js?v=20261225-backend"></script>
+  <script src="assets/js/app.js?v=20261225-sync-retry-v3"></script>
+  <script src="assets/js/pwa.js?v=20261225-pwa-v2"></script>
+</body>
+</html>
